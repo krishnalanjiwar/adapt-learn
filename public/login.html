@@ -1,361 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>STACKSCAN — Portal</title>
-  <meta name="description" content="StackScan Internal HR Portal — Secure Login"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdaptLearn | The AI Curriculum Engine</title>
+  <link rel="stylesheet" href="styles.css">
   <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--bg:#050505;--fg:#f5f5f5;--mid:#888;--dim:rgba(255,255,255,.06);--dim2:rgba(255,255,255,.12);--dim3:rgba(255,255,255,.03);--sans:'Space Grotesk','Inter',sans-serif;--mono:'JetBrains Mono',monospace;--ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)}
-    html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
-    input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px var(--bg) inset!important;-webkit-text-fill-color:var(--fg)!important;caret-color:var(--fg);transition:background-color 5000s ease-in-out 0s}
+    body {
+      background-color: var(--bg);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+    }
+    
+    /* Aurora glows using radial gradients */
+    .glow-left, .glow-right {
+      position: absolute;
+      width: 40vw; height: 100vh;
+      top: 0; z-index: -1;
+      filter: blur(100px);
+      opacity: 0.15;
+    }
+    .glow-left {
+      left: 0;
+      background: radial-gradient(circle, rgba(160, 200, 255, 0.4) 0%, transparent 60%);
+    }
+    .glow-right {
+      right: 0;
+      background: radial-gradient(circle, rgba(255, 180, 200, 0.3) 0%, transparent 60%);
+    }
 
-    /* NOISE */
-    .noise{position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.35;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E")}
+    /* Floating Nav */
+    .landing-nav {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1000px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: rgba(20, 20, 20, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      z-index: 100;
+    }
 
-    /* SCROLL PROGRESS */
-    .scroll-prog{position:fixed;top:0;left:0;height:2px;background:var(--fg);z-index:999;width:0;transition:width .3s}
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .nav-logo-mark {
+      width: 24px; height: 24px;
+      fill: none; stroke: currentColor; stroke-width: 2;
+    }
 
-    /* LAYOUT */
-    .page{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+    .nav-logo-text {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+    
+    .nav-logo-text-outline {
+      font-weight: 300;
+      opacity: 0.7;
+    }
 
-    /* LEFT PANEL */
-    .brand-panel{display:flex;flex-direction:column;justify-content:space-between;padding:48px;border-right:1px solid var(--dim2);position:relative;overflow:hidden}
-    .brand-top{z-index:2;animation:fadeSlide .8s var(--ease) both}
-    .brand-logo{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--mid);display:flex;align-items:center;gap:12px}
-    .logo-line{flex:1;height:1px;background:var(--dim2)}
-    .brand-hero{z-index:2;animation:fadeSlide 1s var(--ease) .2s both}
-    @keyframes fadeSlide{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-    .hero-tag{font-family:var(--mono);font-size:10px;letter-spacing:.4em;color:var(--mid);margin-bottom:24px}
-    .hero-title{font-size:clamp(48px,7vw,96px);font-weight:800;line-height:.92;letter-spacing:-.04em;margin-bottom:20px;overflow:hidden}
-    .hero-title .line{display:block;overflow:hidden}
-    .hero-title .line span{display:inline-block;animation:lineUp .8s var(--ease) both}
-    .hero-title .line:nth-child(1) span{animation-delay:.3s}
-    .hero-title .line:nth-child(2) span{animation-delay:.5s}
-    @keyframes lineUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
-    .hero-title em{font-style:italic;font-weight:300;color:var(--mid);letter-spacing:-.02em}
-    .hero-desc{font-size:14px;color:var(--mid);line-height:1.7;max-width:360px;animation:fadeSlide 1s var(--ease) .7s both}
-    /* Typing cursor in desc */
-    .typing-cursor{display:inline-block;width:2px;height:1em;background:var(--fg);margin-left:2px;animation:blink2 .8s step-end infinite;vertical-align:text-bottom}
-    @keyframes blink2{50%{opacity:0}}
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-2);
+    }
+    .nav-links a:hover {
+      color: var(--text-1);
+    }
 
-    /* Float circles */
-    .fc{position:absolute;border:1px solid var(--dim2);border-radius:50%}
-    .fc-1{width:300px;height:300px;bottom:-80px;right:-60px}.fc-2{width:180px;height:180px;top:20%;right:15%;opacity:.5}.fc-3{width:80px;height:80px;top:60%;left:20%;opacity:.3}
-    .fc-4{width:120px;height:120px;top:10%;left:10%;animation-delay:-5s;opacity:.2}
-    @keyframes fcDrift{0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(10px,-15px) rotate(2deg)}50%{transform:translate(-5px,10px) rotate(-1deg)}75%{transform:translate(8px,5px) rotate(1deg)}}
+    .nav-right .btn-pill {
+      background: #fff;
+      color: #000;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .nav-right .btn-pill:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
 
-    /* Dot grid behind */
-    .dot-grid{position:absolute;inset:0;z-index:0;overflow:hidden;opacity:.15}
-    .dot-grid::before{content:'';position:absolute;inset:-20px;background-image:radial-gradient(circle,var(--fg) .5px,transparent .5px);background-size:24px 24px}
+    /* Hero Section */
+    .hero {
+      margin-top: 180px;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 24px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
-    .brand-bottom{z-index:2;display:flex;gap:32px;animation:fadeSlide 1s var(--ease) .9s both}
-    .bstat-n{font-family:var(--mono);font-size:28px;font-weight:700;letter-spacing:-.04em}
-    .bstat-l{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--mid);margin-top:4px}
+    .hero-emblem {
+      width: 100px; height: 100px;
+      background: #111;
+      border-radius: 50%;
+      border: 1px solid #333;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 40px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .hero-emblem svg {
+      width: 50px; height: 50px;
+      stroke: #fff; stroke-width: 1.5; fill: none;
+    }
 
-    /* Animated counter */
-    .count-up{display:inline-block}
+    .hero-title {
+      font-size: 5rem;
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 30px;
+      letter-spacing: -0.03em;
+    }
+    
+    .hero-title i {
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-weight: 400;
+    }
 
-    /* TICKER */
-    .ticker{position:fixed;bottom:0;left:0;right:0;z-index:100;border-top:1px solid var(--dim2);background:var(--bg);overflow:hidden;height:36px}
-    .ticker-inner{display:flex;align-items:center;height:100%;animation:tick 30s linear infinite;white-space:nowrap}
-    @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-    .ticker-item{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--mid);padding:0 48px;flex-shrink:0}
-    .ticker-dot{display:inline-block;width:4px;height:4px;background:var(--mid);border-radius:50%;margin:0 24px;vertical-align:middle}
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-3);
+      max-width: 600px;
+      margin: 0 auto 48px;
+      line-height: 1.6;
+    }
 
-    /* SESSION TIMER */
-    .session-timer{position:fixed;bottom:44px;left:16px;font-family:var(--mono);font-size:9px;color:rgba(255,255,255,.12);letter-spacing:.1em;z-index:100}
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: #000;
+      padding: 16px 36px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .hero-cta:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
 
-    /* RIGHT PANEL */
-    .login-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px;animation:panelSlide .8s var(--ease) .3s both}
-    @keyframes panelSlide{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
-    .login-wrap{width:100%;max-width:380px}
+    .section-label {
+      position: fixed;
+      right: 32px;
+      bottom: 32px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--text-4);
+      writing-mode: vertical-rl;
+    }
 
-    /* Tabs */
-    .tabs{display:flex;gap:0;margin-bottom:40px;border-bottom:1px solid var(--dim2)}
-    .tab{flex:1;padding:16px 0;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;text-align:center;color:var(--mid);background:none;border:none;cursor:pointer;position:relative;transition:color .3s}
-    .tab:hover{color:var(--fg)}
-    .tab.active{color:var(--fg)}
-    .tab::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--fg);transform:scaleX(0);transition:transform .4s var(--ease)}
-    .tab.active::after{transform:scaleX(1)}
-    /* Focus ring */
-    .tab:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
-
-    /* Form */
-    .form-group{margin-bottom:24px;animation:fieldIn .6s var(--ease) both}
-    .form-group:nth-child(1){animation-delay:.5s}
-    .form-group:nth-child(2){animation-delay:.65s}
-    @keyframes fieldIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-    .form-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--mid);margin-bottom:10px}
-    .form-input{width:100%;background:none;border:none;border-bottom:1px solid var(--dim2);color:var(--fg);font-family:var(--sans);font-size:16px;font-weight:500;padding:12px 0;outline:none;transition:border-color .3s;letter-spacing:.02em}
-    .form-input:focus{border-bottom-color:var(--fg)}
-    .form-input::placeholder{color:rgba(255,255,255,.15);font-weight:400}
-    /* Focus ring on inputs */
-    .form-input:focus-visible{outline:none;border-bottom-color:var(--fg);box-shadow:0 2px 0 0 var(--fg)}
-    /* Shake on error */
-    .form-input.shake{animation:shakeInput .4s var(--ease)}
-    @keyframes shakeInput{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-
-    /* Button with ripple */
-    .btn-submit{width:100%;margin-top:36px;padding:18px;background:var(--fg);color:var(--bg);font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.14em;border:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s var(--spring),letter-spacing .3s;animation:fieldIn .6s var(--ease) .8s both}
-    .btn-submit:hover{transform:translateY(-2px);letter-spacing:.22em}
-    .btn-submit:active{transform:translateY(0) scale(.98)}
-    .btn-submit:disabled{opacity:.4;cursor:not-allowed;transform:none}
-    .btn-submit:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
-    /* Ripple */
-    .ripple{position:absolute;border-radius:50%;background:rgba(0,0,0,.2);transform:scale(0);animation:rippleOut .6s ease-out forwards;pointer-events:none}
-    @keyframes rippleOut{to{transform:scale(4);opacity:0}}
-    /* Shine sweep */
-    .btn-submit::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transition:left .6s}
-    .btn-submit:hover::before{left:100%}
-
-    /* Success check animation */
-    .success-check{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;pointer-events:none;opacity:0}
-    .success-check.show{opacity:1;animation:checkPop .6s var(--spring) both}
-    @keyframes checkPop{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}
-    .success-check svg{width:80px;height:80px}
-    .success-check .circle{fill:none;stroke:var(--fg);stroke-width:2;stroke-dasharray:166;stroke-dashoffset:166;animation:checkCircle .6s var(--ease) .1s forwards}
-    .success-check .check{fill:none;stroke:var(--fg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48;animation:checkDraw .4s var(--ease) .5s forwards}
-    @keyframes checkCircle{to{stroke-dashoffset:0}}
-    @keyframes checkDraw{to{stroke-dashoffset:0}}
-
-    /* Error msg */
-    .err-msg{margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--fg);background:var(--dim);border-left:3px solid var(--fg);padding:12px 16px;display:none;animation:shakeErr .4s var(--ease)}
-    .err-msg.show{display:block}
-    @keyframes shakeErr{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-
-    .login-footer{margin-top:40px;text-align:center;font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.15);letter-spacing:.1em;animation:fieldIn .6s var(--ease) 1s both}
-
-    /* Corner marks */
-    .cm{position:fixed;z-index:100;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:rgba(255,255,255,.12)}
-    .cm-tl{top:16px;left:16px}.cm-tr{top:16px;right:16px}
-
-    /* TOAST with progress */
-    .toast{position:fixed;bottom:44px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--fg);color:var(--bg);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.08em;padding:12px 28px 16px;opacity:0;z-index:999;pointer-events:none;white-space:nowrap;transition:opacity .3s var(--ease),transform .3s var(--ease);overflow:hidden}
-    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-    .toast-bar{position:absolute;bottom:0;left:0;height:3px;background:var(--bg);opacity:.3;animation:toastBar 3.2s linear forwards}
-    @keyframes toastBar{from{width:100%}to{width:0}}
-
-    /* RESPONSIVE */
-    @media(max-width:768px){
-      .page{grid-template-columns:1fr}
-      .brand-panel{display:none}
-      .login-panel{padding:32px 24px}
-      .ticker{display:none}
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .hero-title { font-size: 3rem; }
+      .hero { margin-top: 140px; }
     }
   </style>
 </head>
 <body>
-<div class="noise"></div>
-<span class="cm cm-tl">SS—01</span>
-<span class="cm cm-tr">v3.0</span>
-<div class="session-timer" id="sessTimer">SESSION: 00:00</div>
+  <div class="glow-left"></div>
+  <div class="glow-right"></div>
 
-<!-- SUCCESS CHECK -->
-<div class="success-check" id="successCheck">
-  <svg viewBox="0 0 52 52"><circle class="circle" cx="26" cy="26" r="25"/><path class="check" d="M14.1 27.2l7.1 7.2 16.7-16.8"/></svg>
-</div>
-
-<div class="page">
-  <!-- LEFT -->
-  <div class="brand-panel">
-    <div class="dot-grid"></div>
-    <div class="brand-top"><div class="brand-logo">STACKSCAN<span class="logo-line"></span>2026</div></div>
-    <div class="brand-hero">
-      <div class="hero-tag">INTERNAL PORTAL</div>
-      <h1 class="hero-title">
-        <span class="line"><span>Find your</span></span>
-        <span class="line"><span><em>perfect role.</em></span></span>
-      </h1>
-      <p class="hero-desc" id="heroDesc"></p>
+  <nav class="landing-nav">
+    <a href="login.html" class="nav-left" style="text-decoration: none; color: inherit;">
+      <svg class="nav-logo-mark" viewBox="0 0 24 24">
+        <path d="M12 3L2 21h20L12 3z" stroke-linejoin="round"/>
+        <path d="M12 9l-5 9h10l-5-9z" stroke-linejoin="round"/>
+      </svg>
+      <div class="nav-logo-text">ADAPT<span class="nav-logo-text-outline">LEARN</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="platform.html">Platform</a>
+      <a href="features.html">Features</a>
+      <a href="developers.html">Developers</a>
     </div>
-    <div class="fc fc-1"></div>
-    <div class="fc fc-2"></div>
-    <div class="fc fc-3"></div>
-    <div class="fc fc-4"></div>
-    <div class="brand-bottom">
-      <div><div class="bstat-n"><span class="count-up" data-target="70">0</span>B</div><div class="bstat-l">PARAMETERS</div></div>
-      <div><div class="bstat-n"><span class="count-up" data-target="100">0</span>%</div><div class="bstat-l">MATCH RATE</div></div>
-      <div><div class="bstat-n">∞</div><div class="bstat-l">POTENTIAL</div></div>
+    <div class="nav-right">
+      <a href="auth.html" class="btn-pill">LOGIN/SIGNUP</a>
     </div>
-  </div>
+  </nav>
 
-  <!-- RIGHT -->
-  <div class="login-panel">
-    <div class="login-wrap">
-      <div class="tabs">
-        <button type="button" class="tab active" id="tabEmp" onclick="switchTab('employee')">EMPLOYEE</button>
-        <button type="button" class="tab" id="tabHR" onclick="switchTab('hr')">HR MANAGER</button>
-      </div>
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div id="empFields">
-          <div class="form-group"><label class="form-label">Employee ID</label><input class="form-input" type="text" id="empId" placeholder="EMP001" autocomplete="username"/></div>
-          <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" id="empPass" placeholder="Enter your password" autocomplete="current-password"/></div>
-        </div>
-        <div id="hrFields" style="display:none">
-          <div class="form-group"><label class="form-label">HR Email</label><input class="form-input" type="text" id="hrEmail" placeholder="hrs@gmail.com" autocomplete="username"/></div>
-          <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" id="hrPass" placeholder="Enter your password" autocomplete="current-password"/></div>
-        </div>
-        <div class="err-msg" id="errMsg"></div>
-        <button class="btn-submit" type="submit" id="loginBtn">SIGN IN</button>
-      </form>
-      <div class="login-footer">Authorized personnel only · Ctrl+Enter to submit</div>
+  <header class="hero">
+    <div class="hero-emblem">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 3L2 21h20L12 3z" stroke-linejoin="round"/>
+        <path d="M12 9l-5 9h10l-5-9z" stroke-linejoin="round"/>
+      </svg>
     </div>
-  </div>
-</div>
+    <!-- Blended the text to suit a talent platform while keeping AdaptLearn's styling -->
+    <h1 class="hero-title">The <i>Best</i> AI Talent Engine.<br>In Your Pocket.</h1>
+    <p class="hero-subtitle">
+      Built by leaders, for leaders. Hyper-affordable, Hyper-personalized, Hyper-effective. Join 10,000+ recruiters already on their way to success.
+    </p>
+    <a href="auth.html" class="hero-cta">Start Scanning →</a>
+  </header>
 
-<div class="ticker">
-  <div class="ticker-inner">
-    <span class="ticker-item">STACKSCAN</span><span class="ticker-dot"></span>
-    <span class="ticker-item">AI-POWERED CV ANALYSIS</span><span class="ticker-dot"></span>
-    <span class="ticker-item">INTERNAL HR PORTAL</span><span class="ticker-dot"></span>
-    <span class="ticker-item">SKILL MATCHING</span><span class="ticker-dot"></span>
-    <span class="ticker-item">ROLE MANAGEMENT</span><span class="ticker-dot"></span>
-    <span class="ticker-item">INTERVIEW WORKFLOW</span><span class="ticker-dot"></span>
-    <span class="ticker-item">STACKSCAN</span><span class="ticker-dot"></span>
-    <span class="ticker-item">AI-POWERED CV ANALYSIS</span><span class="ticker-dot"></span>
-    <span class="ticker-item">INTERNAL HR PORTAL</span><span class="ticker-dot"></span>
-    <span class="ticker-item">SKILL MATCHING</span><span class="ticker-dot"></span>
-    <span class="ticker-item">ROLE MANAGEMENT</span><span class="ticker-dot"></span>
-    <span class="ticker-item">INTERVIEW WORKFLOW</span><span class="ticker-dot"></span>
-  </div>
-</div>
-<div class="toast" id="toast"><span id="toastMsg"></span><div class="toast-bar"></div></div>
+  <div class="section-label">S E C T I O N &nbsp; 0 1</div>
 
-<script>
-// TYPING ANIMATION for hero description
-const heroText = "AI-powered skill matching for internal mobility. Upload your CV, match to open positions, request interviews — all in one place.";
-const heroEl = document.getElementById('heroDesc');
-let ti = 0;
-function typeHero() {
-  if (ti < heroText.length) { heroEl.textContent = heroText.slice(0, ++ti); setTimeout(typeHero, 18); }
-  else { heroEl.innerHTML = heroText + '<span class="typing-cursor"></span>'; }
-}
-setTimeout(typeHero, 1200);
-
-// COUNTER ANIMATION
-document.querySelectorAll('.count-up').forEach(el => {
-  const target = parseInt(el.dataset.target);
-  let current = 0;
-  const step = Math.ceil(target / 40);
-  const iv = setInterval(() => {
-    current = Math.min(current + step, target);
-    el.textContent = current;
-    if (current >= target) clearInterval(iv);
-  }, 30);
-});
-
-// SESSION TIMER
-const sessStart = Date.now();
-setInterval(() => {
-  const d = Date.now() - sessStart;
-  const m = Math.floor(d / 60000), s = Math.floor((d % 60000) / 1000);
-  document.getElementById('sessTimer').textContent = `SESSION: ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-}, 1000);
-
-// RIPPLE on button
-document.getElementById('loginBtn').addEventListener('click', function(e) {
-  const r = document.createElement('span');
-  r.className = 'ripple';
-  const rect = this.getBoundingClientRect();
-  r.style.left = (e.clientX - rect.left) + 'px';
-  r.style.top = (e.clientY - rect.top) + 'px';
-  r.style.width = r.style.height = Math.max(rect.width, rect.height) + 'px';
-  this.appendChild(r);
-  setTimeout(() => r.remove(), 600);
-});
-
-// KEYBOARD: Ctrl+Enter to submit
-document.addEventListener('keydown', e => {
-  if (e.ctrlKey && e.key === 'Enter') document.getElementById('loginForm').requestSubmit();
-});
-
-// TABS
-let activeTab = 'employee';
-function switchTab(tab) {
-  activeTab = tab;
-  document.getElementById('tabEmp').classList.toggle('active', tab === 'employee');
-  document.getElementById('tabHR').classList.toggle('active', tab === 'hr');
-  document.getElementById('empFields').style.display = tab === 'employee' ? 'block' : 'none';
-  document.getElementById('hrFields').style.display = tab === 'hr' ? 'block' : 'none';
-  document.getElementById('errMsg').classList.remove('show');
-  // Re-trigger field animations
-  document.querySelectorAll('#' + (tab === 'employee' ? 'empFields' : 'hrFields') + ' .form-group').forEach((g, i) => {
-    g.style.animation = 'none'; g.offsetHeight; g.style.animation = `fieldIn .5s var(--ease) ${i * .12}s both`;
-  });
-}
-
-// LOGIN
-async function handleLogin(e) {
-  e.preventDefault();
-  const btn = document.getElementById('loginBtn');
-  const err = document.getElementById('errMsg');
-  err.classList.remove('show');
-  btn.disabled = true; btn.textContent = 'AUTHENTICATING...';
-
-  let identifier, password;
-  if (activeTab === 'employee') {
-    identifier = document.getElementById('empId').value.trim();
-    password = document.getElementById('empPass').value;
-  } else {
-    identifier = document.getElementById('hrEmail').value.trim();
-    password = document.getElementById('hrPass').value;
-  }
-
-  if (!identifier || !password) {
-    showErr('All fields are required.');
-    // Shake empty inputs
-    const fields = activeTab === 'employee' ? ['empId','empPass'] : ['hrEmail','hrPass'];
-    fields.forEach(id => { const el = document.getElementById(id); if (!el.value.trim()) { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 400); }});
-    btn.disabled = false; btn.textContent = 'SIGN IN'; return;
-  }
-
-  try {
-    const res = await fetch('/api/auth/login', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ identifier, password })
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      showErr(data.error || 'Authentication failed.');
-      btn.disabled = false; btn.textContent = 'SIGN IN';
-      return;
-    }
-    // Show success animation
-    const sc = document.getElementById('successCheck');
-    sc.classList.add('show');
-    btn.textContent = '✓ SUCCESS';
-    setTimeout(() => {
-      if (data.role === 'hr') window.location.href = '/hr.html';
-      else if (data.role === 'employee') window.location.href = '/employee.html';
-    }, 800);
-  } catch {
-    showErr('Connection failed.');
-    btn.disabled = false; btn.textContent = 'SIGN IN';
-  }
-}
-
-function showErr(msg) {
-  const el = document.getElementById('errMsg');
-  el.textContent = msg; el.classList.add('show');
-}
-
-// Auto-login
-fetch('/api/auth/me').then(r => r.json()).then(d => {
-  if (d.role === 'hr') window.location.href = '/hr.html';
-  if (d.role === 'employee') window.location.href = '/employee.html';
-}).catch(() => {});
-
-function toast(msg) {
-  const t = document.getElementById('toast');
-  document.getElementById('toastMsg').textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3200);
-}
-</script>
 </body>
 </html>
