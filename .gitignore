@@ -33,3 +33,15 @@ Thumbs.db
 .env
 node_modules
 
+
+# Session files
+sessions/
+
+# Upload files
+uploads/
+
+# Local database
+data/
+
+# Qodo
+.qodo/
