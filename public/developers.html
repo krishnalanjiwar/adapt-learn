@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdaptLearn | Developers</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background-color: var(--bg);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+    }
+    
+    .glow-left, .glow-right {
+      position: absolute;
+      width: 40vw; height: 100vh;
+      top: 0; z-index: -1;
+      filter: blur(100px);
+      opacity: 0.15;
+    }
+    .glow-left { left: 0; background: radial-gradient(circle, rgba(160, 200, 255, 0.4) 0%, transparent 60%); }
+    .glow-right { right: 0; background: radial-gradient(circle, rgba(255, 180, 200, 0.3) 0%, transparent 60%); }
+
+    .landing-nav {
+      position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
+      width: 90%; max-width: 1000px; display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 24px; background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 999px; z-index: 100;
+    }
+    .nav-left { display: flex; align-items: center; gap: 12px; }
+    .nav-logo-mark { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .nav-logo-text { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.1em; }
+    .nav-logo-text-outline { font-weight: 300; opacity: 0.7; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-2); text-decoration: none;}
+    .nav-links a:hover { color: var(--text-1); }
+    .nav-right .btn-pill { background: #fff; color: #000; padding: 10px 24px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; transition: all 0.2s; text-decoration: none;}
+    .nav-right .btn-pill:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .page-content {
+      margin-top: 180px;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 24px;
+      z-index: 1;
+      flex: 1;
+    }
+    .page-title {
+      font-size: 4rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .page-desc {
+      font-size: 1.1rem;
+      color: var(--text-3);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .page-title { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-left"></div>
+  <div class="glow-right"></div>
+
+  <nav class="landing-nav">
+    <a href="login.html" class="nav-left" style="text-decoration: none; color: inherit;">
+      <svg class="nav-logo-mark" viewBox="0 0 24 24">
+        <path d="M12 3L2 21h20L12 3z" stroke-linejoin="round"/>
+        <path d="M12 9l-5 9h10l-5-9z" stroke-linejoin="round"/>
+      </svg>
+      <div class="nav-logo-text">ADAPT<span class="nav-logo-text-outline">LEARN</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="platform.html">Platform</a>
+      <a href="features.html">Features</a>
+      <a href="developers.html">Developers</a>
+    </div>
+    <div class="nav-right">
+      <a href="auth.html" class="btn-pill">LOGIN/SIGNUP</a>
+    </div>
+  </nav>
+
+  <main class="page-content" style="max-width: 800px;">
+    <h1 class="page-title">Build with AdaptLearn</h1>
+    <p class="page-desc">Integrate our Talent Intelligence API to embed matching and learning path generation directly into your application.</p>
+    
+    <div style="margin-top: 64px; text-align: left; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+      <div style="background: rgba(255,255,255,0.05); padding: 12px 24px; font-family: monospace; font-size: 0.85rem; color: #aaa; border-bottom: 1px solid rgba(255,255,255,0.1);">
+        POST /api/v1/analyze
+      </div>
+      <div style="padding: 32px; overflow-x: auto;">
+<pre style="margin:0; font-family: monospace; font-size: 1rem; color: #ddd; line-height: 1.6;">
+<span style="color: #c678dd;">const</span> response = <span style="color: #c678dd;">await</span> fetch(<span style="color: #98c379;">'https://api.adaptlearn.com/v1/analyze'</span>, {
+  <span style="color: #e06c75;">method</span>: <span style="color: #98c379;">'POST'</span>,
+  <span style="color: #e06c75;">headers</span>: { <span style="color: #98c379;">'Authorization'</span>: <span style="color: #98c379;">'Bearer AL_API_KEY'</span> },
+  <span style="color: #e06c75;">body</span>: resumeFormData
+});
+
+<span style="color: #c678dd;">const</span> { techStack, matchScore } = <span style="color: #c678dd;">await</span> response.json();
+
+console.log(techStack.languages); 
+<span style="color: #5c6370;">// ["Rust", "TypeScript", "Python", "Go"]</span>
+</pre>
+      </div>
+    </div>
+    
+    <div style="margin-top: 48px; display: flex; gap: 16px; justify-content: center;">
+      <a href="#" style="background: #fff; color: #000; padding: 14px 32px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Read Documentation</a>
+      <a href="#" style="background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 14px 32px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">Generate API Key</a>
+    </div>
+  </main>
+</body>
+</html>
