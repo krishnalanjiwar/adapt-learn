@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AdaptLearn — AI-Powered Talent Intelligence Platform">
+  <title>AdaptLearn — Sign In</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { display: flex; min-height: 100vh; }
+
+    /* ── Left: Brand ── */
+    .l-brand {
+      flex: 1;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 48px;
+      position: relative; overflow: hidden;
+      border-right: 1px solid var(--border);
+    }
+    .l-brand::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,.02) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,.015) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Dot grid decoration */
+    .dot-grid {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      opacity: .6;
+    }
+
+    .brand-inner {
+      position: relative; z-index: 2;
+      max-width: 440px;
+    }
+    .brand-logo {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 48px;
+    }
+    .brand-logo .mark {
+      width: 44px; height: 44px;
+      border: 2px solid var(--white);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-weight: 700; font-size: 1rem;
+      position: relative;
+    }
+    .brand-logo .mark::after {
+      content: '';
+      position: absolute; inset: -4px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: calc(var(--radius-md) + 2px);
+      animation: borderPulse 3s infinite;
+    }
+    .brand-logo .wordmark {
+      font-size: 1.4rem; font-weight: 800; letter-spacing: -0.05em;
+    }
+
+    .brand-headline {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .brand-headline .line2 { color: var(--text-3); }
+
+    .brand-desc {
+      font-size: .9rem;
+      color: var(--text-3);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 380px;
+    }
+
+    .features {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .feat {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: all var(--duration-base) var(--ease-out);
+    }
+    .feat:hover { border-color: var(--border-hover); background: rgba(255,255,255,.02); }
+    .feat-mark {
+      width: 32px; height: 32px; flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: .65rem; font-weight: 700;
+      color: var(--text-3);
+    }
+    .feat-text { font-size: .8rem; color: var(--text-2); }
+    .feat-text strong { color: var(--text-1); display: block; font-size: .82rem; margin-bottom: 2px; }
+
+    /* ── Right: Form ── */
+    .l-form {
+      width: 480px; flex-shrink: 0;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 48px;
+      position: relative;
+    }
+
+    .form-wrap {
+      max-width: 340px; width: 100%;
+      margin: 0 auto;
+      animation: fadeUp .5s var(--ease-out);
+    }
+    .form-heading { margin-bottom: 32px; }
+    .form-heading h2 { font-size: 1.4rem; margin-bottom: 4px; letter-spacing: -0.04em; }
+    .form-heading p { font-size: .82rem; color: var(--text-3); }
+
+    .login-form { display: flex; flex-direction: column; gap: 20px; }
+
+    .form-field {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .form-field label { font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--text-3); }
+    .form-field input {
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .login-err {
+      display: none;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--g500);
+      border-radius: var(--radius-sm);
+      font-size: .8rem;
+      color: var(--text-2);
+      background: var(--bg-card);
+      animation: fadeUp .25s var(--ease-out);
+    }
+    .login-err.show { display: flex; align-items: center; gap: 8px; }
+
+    .submit-btn {
+      margin-top: 4px;
+      padding: 13px;
+      font-size: .85rem;
+    }
+    .submit-btn .spin { display: none; }
+    .submit-btn.loading .btn-label { display: none; }
+    .submit-btn.loading .spin { display: block; }
+
+    .quick-access {
+      margin-top: 32px;
+    }
+    .quick-access .qa-label {
+      font-size: .6rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .14em; color: var(--text-4); margin-bottom: 10px;
+    }
+    .qa-cards { display: flex; gap: 10px; }
+    .qa-card {
+      flex: 1; padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-smooth);
+      background: transparent;
+      text-align: left;
+      font-family: var(--font-sans);
+    }
+    .qa-card:hover { border-color: var(--border-hover); background: rgba(255,255,255,.02); }
+    .qa-card .qa-role {
+      font-size: .6rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .12em; color: var(--text-3); margin-bottom: 4px;
+    }
+    .qa-card .qa-cred {
+      font-size: .7rem; font-family: var(--font-mono); color: var(--text-4);
+    }
+
+    .version-tag {
+      position: absolute; bottom: 20px;
+      left: 50%; transform: translateX(-50%);
+      font-size: .6rem; font-family: var(--font-mono);
+      color: var(--text-4); letter-spacing: .1em;
+    }
+
+    @media (max-width: 900px) {
+      .l-brand { display: none; }
+      .l-form { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="l-brand">
+    <div class="dot-grid"></div>
+    <div class="brand-inner">
+      <a href="login.html" class="brand-logo" style="text-decoration:none; color:inherit;">
+        <div class="mark">
+          <svg viewBox="0 0 24 24" style="width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2;">
+            <path d="M12 3L2 21h20L12 3z" stroke-linejoin="round"/>
+            <path d="M12 9l-5 9h10l-5-9z" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="wordmark">AdaptLearn</div>
+      </a>
+      <h1 class="brand-headline">
+        Talent<br>Intelligence<br><span class="line2">Platform.</span>
+      </h1>
+      <p class="brand-desc">
+        Scan CVs, match skills to roles, and generate AI-powered
+        learning paths — built for modern engineering teams.
+      </p>
+      <div class="features">
+        <div class="feat">
+          <div class="feat-mark">01</div>
+          <div class="feat-text"><strong>CV Analysis</strong>AI extracts your complete tech stack instantly</div>
+        </div>
+        <div class="feat">
+          <div class="feat-mark">02</div>
+          <div class="feat-text"><strong>Role Matching</strong>Auto-match employees to roles by skill fit</div>
+        </div>
+        <div class="feat">
+          <div class="feat-mark">03</div>
+          <div class="feat-text"><strong>Learning Paths</strong>AI-generated modules to close skill gaps</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="l-form">
+    <div class="form-wrap">
+      <div class="form-heading">
+        <h2>Sign in</h2>
+        <p>Enter your credentials to continue</p>
+      </div>
+
+      <form class="login-form" id="loginForm" autocomplete="off">
+        <div id="loginErr" class="login-err">
+          <span id="errIcon">×</span>
+          <span id="errText"></span>
+        </div>
+
+        <div class="form-field">
+          <label>Identifier</label>
+          <input type="text" id="identifier" placeholder="Email or Employee ID" required autofocus>
+        </div>
+
+        <div class="form-field">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="btn btn-fill btn-lg submit-btn w-full" id="loginBtn">
+          <span class="btn-label">Continue →</span>
+          <div class="spin spinner"></div>
+        </button>
+      </form>
+
+      <div class="quick-access">
+        <div class="qa-label">Quick access</div>
+        <div class="qa-cards">
+          <button class="qa-card" onclick="fillCreds('hrs@gmail.com','hrs@hrs2')">
+            <div class="qa-role">HR Manager</div>
+            <div class="qa-cred">hrs@gmail.com</div>
+          </button>
+          <button class="qa-card" onclick="fillCreds('EMP001','')">
+            <div class="qa-role">Employee</div>
+            <div class="qa-cred">EMP001</div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="version-tag">ADAPTLEARN V3.0</div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>
