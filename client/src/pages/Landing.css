@@ -1,0 +1,200 @@
+/* ── Landing Page ── */
+.landing-page {
+  background-color: var(--bg);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  position: relative;
+}
+
+/* Aurora glows */
+.landing-page .glow-left,
+.landing-page .glow-right {
+  position: absolute;
+  width: 40vw;
+  height: 100vh;
+  top: 0;
+  z-index: 0;
+  filter: blur(100px);
+  opacity: 0.15;
+}
+.landing-page .glow-left {
+  left: 0;
+  background: radial-gradient(circle, rgba(160, 200, 255, 0.4) 0%, transparent 60%);
+}
+.landing-page .glow-right {
+  right: 0;
+  background: radial-gradient(circle, rgba(255, 180, 200, 0.3) 0%, transparent 60%);
+}
+
+/* Floating Nav – shared with other landing pages */
+.landing-nav {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  z-index: 100;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+.nav-logo-mark {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.nav-logo-text {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.nav-logo-text-outline {
+  font-weight: 300;
+  opacity: 0.7;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+.nav-links a {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.nav-links a:hover {
+  color: var(--text-1);
+}
+.nav-right .btn-pill {
+  background: #fff;
+  color: #000;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.nav-right .btn-pill:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+/* Hero Section */
+.hero {
+  margin-top: 180px;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 24px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-emblem {
+  width: 100px;
+  height: 100px;
+  background: #111;
+  border-radius: 50%;
+  border: 1px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+.hero-emblem svg {
+  width: 50px;
+  height: 50px;
+  stroke: #fff;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.hero-title {
+  font-size: 5rem;
+  font-weight: 500;
+  line-height: 1.1;
+  margin-bottom: 30px;
+  letter-spacing: -0.03em;
+}
+.hero-title i {
+  font-family: 'Times New Roman', Times, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-3);
+  max-width: 600px;
+  margin: 0 auto 48px;
+  line-height: 1.6;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: #000;
+  padding: 16px 36px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.hero-cta:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.section-label {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--text-4);
+  writing-mode: vertical-rl;
+}
+
+@media (max-width: 800px) {
+  .nav-links {
+    display: none;
+  }
+  .hero-title {
+    font-size: 3rem;
+  }
+  .hero {
+    margin-top: 140px;
+  }
+}
